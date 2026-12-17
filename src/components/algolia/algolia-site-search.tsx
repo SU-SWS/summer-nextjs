@@ -1,18 +1,24 @@
 "use client"
 
 import {liteClient} from "algoliasearch/lite"
-import {useHits, useSearchBox, usePagination, InstantSearch} from "react-instantsearch"
-import {history} from "instantsearch.js/es/lib/routers"
+import {
+  useHits,
+  useSearchBox,
+  usePagination,
+  InstantSearch,
+  historyRouter,
+  type Hit as HitType,
+  type IndexUiState,
+  type UiState,
+  type SendEventForHits,
+} from "react-instantsearch"
 import {HTMLAttributes, useLayoutEffect, useMemo, useRef} from "react"
 import Button from "@components/elements/button"
-import {Hit as HitType} from "instantsearch.js"
-import {IndexUiState, UiState} from "instantsearch.js/es/types/ui-state"
 import {MagnifyingGlassIcon} from "@heroicons/react/20/solid"
 import DefaultResult, {AlgoliaHit} from "@components/algolia/results/default"
 import {H2} from "@components/elements/headers"
 import {useBoolean, useIsClient} from "usehooks-ts"
 import AlgoliaPager from "@components/algolia/algolia-pager"
-import type {SendEventForHits} from "instantsearch.js/es/lib/utils"
 import useRevealKey from "@lib/hooks/useRevealKey"
 
 type Props = {
@@ -39,7 +45,7 @@ const SiteSearch = ({appId, searchIndex, searchApiKey}: Props) => {
 
   const routing = useMemo(
     () => ({
-      router: history<RouteState>({cleanUrlOnDispose: false}),
+      router: historyRouter<RouteState>({cleanUrlOnDispose: false}),
       stateMapping: {
         stateToRoute(uiState: UiState): RouteState {
           const indexUiState = uiState[searchIndex] ?? {}
@@ -60,7 +66,6 @@ const SiteSearch = ({appId, searchIndex, searchApiKey}: Props) => {
     <InstantSearch
       indexName={searchIndex}
       searchClient={searchClient}
-      future={{preserveSharedStateOnUnmount: true}}
       // Click and conversion events only count on production, so previews and local builds don't skew the stats.
       insights={process.env.NEXT_PUBLIC_VERCEL_ENV === "production"}
       routing={routing}

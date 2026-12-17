@@ -1,7 +1,6 @@
-import {Hit as HitType, AlgoliaHit as BaseAlgoliaHit} from "instantsearch.js/es/types/results"
 import {H3} from "@components/elements/headers"
 import Link from "@components/elements/link"
-import {Snippet} from "react-instantsearch"
+import {Snippet, type Hit as HitType, type AlgoliaHit as BaseAlgoliaHit} from "react-instantsearch"
 import Image from "next/image"
 import SummerCourse from "@components/algolia/results/summer-course/summer-course"
 

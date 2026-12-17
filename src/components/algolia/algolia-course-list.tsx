@@ -1,16 +1,21 @@
 "use client"
 
 import {liteClient} from "algoliasearch/lite"
-import {useHits, usePagination, Configure, InstantSearch} from "react-instantsearch"
+import {
+  useHits,
+  usePagination,
+  Configure,
+  InstantSearch,
+  type Hit as HitType,
+  type SendEventForHits,
+} from "react-instantsearch"
 import {HTMLAttributes, useEffect, useLayoutEffect, useMemo, useRef, useState} from "react"
-import {Hit as HitType} from "instantsearch.js"
 import SummerCourse from "@components/algolia/results/summer-course/summer-course"
 import useFavorites from "@lib/hooks/useFavorites"
 import {useSearchParams} from "next/navigation"
 import {AlgoliaHit} from "@components/algolia/results/default"
 import {useBoolean, useIsClient} from "usehooks-ts"
 import AlgoliaPager from "@components/algolia/algolia-pager"
-import type {SendEventForHits} from "instantsearch.js/es/lib/utils"
 import {getSharedFavorites, resolveFavoritePrefixes} from "@lib/utils/shared-favorites"
 import useRevealKey from "@lib/hooks/useRevealKey"
 
@@ -77,7 +82,6 @@ const CourseList = ({appId, searchIndex, searchApiKey}: Props) => {
     <InstantSearch
       indexName={searchIndex}
       searchClient={searchClient}
-      future={{preserveSharedStateOnUnmount: true}}
       // Click and conversion events only count on production, so previews and local builds don't skew the stats.
       insights={process.env.NEXT_PUBLIC_VERCEL_ENV === "production"}
     >

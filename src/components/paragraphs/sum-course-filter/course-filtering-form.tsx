@@ -8,8 +8,14 @@ import {
   useInfiniteHits,
   Configure,
   InstantSearch,
+  historyRouter,
+  type Hit as HitType,
+  type RefinementListConnectorParams,
+  type RefinementListItem,
+  type IndexUiState,
+  type UiState,
+  type SendEventForHits,
 } from "react-instantsearch"
-import {history} from "instantsearch.js/es/lib/routers"
 import {H2, H3} from "@components/elements/headers"
 import {useEffect, useId, useLayoutEffect, useMemo, useRef} from "react"
 import Button from "@components/elements/button"
@@ -18,16 +24,9 @@ import useAccordion from "@lib/hooks/useAccordion"
 import SummerCourse from "@components/algolia/results/summer-course/summer-course"
 import FavoritesList from "@components/elements/favorites-list"
 import {AlgoliaHit} from "@components/algolia/results/default"
-import {Hit as HitType} from "instantsearch.js"
-import {
-  type RefinementListConnectorParams,
-  RefinementListItem,
-} from "instantsearch.js/es/connectors/refinement-list/connectRefinementList"
 import {ApplyNowLink} from "@components/elements/apply-now-link"
 import type {SearchResults} from "algoliasearch-helper"
 import {useBoolean, useIsClient} from "usehooks-ts"
-import {IndexUiState, UiState} from "instantsearch.js/es/types/ui-state"
-import type {SendEventForHits} from "instantsearch.js/es/lib/utils"
 import useRevealKey from "@lib/hooks/useRevealKey"
 import cn from "@lib/utils/className"
 
@@ -67,7 +66,7 @@ const CourseFilteringSearch = ({appId, searchIndex, searchApiKey}: Props) => {
 
   const routing = useMemo(
     () => ({
-      router: history<RouteState>({cleanUrlOnDispose: false}),
+      router: historyRouter<RouteState>({cleanUrlOnDispose: false}),
       stateMapping: {
         stateToRoute(uiState: UiState): RouteState {
           const indexUiState = uiState[searchIndex] ?? {}
@@ -119,7 +118,6 @@ const CourseFilteringSearch = ({appId, searchIndex, searchApiKey}: Props) => {
     <InstantSearch
       indexName={searchIndex}
       searchClient={searchClient}
-      future={{preserveSharedStateOnUnmount: false}}
       // Click and conversion events only count on production, so previews and local builds don't skew the stats.
       insights={process.env.NEXT_PUBLIC_VERCEL_ENV === "production"}
       routing={routing}

@@ -381,7 +381,7 @@ lookups still return `{}` on failure.
 
 ## Testing
 
-**Testing Framework**: No unit tests. CI (`build_lint.yml`) runs `yarn lint`, builds against a real Drupal, then runs `yarn validate:html` and `yarn validate:a11y` (axe-core in Chrome over a Selenium service container) against the prerendered pages.
+**Testing Framework**: No unit tests. CI (`build_lint.yml`) runs `yarn lint`, builds against a real Drupal, then runs `yarn validate:html` and `yarn validate:a11y` (axe-core in the runner's preinstalled Chrome through chromedriver) against the prerendered pages. The build job runs directly on the `ubuntu-24.04` runner, with setup-php and the runner's own MySQL and Apache, not in a container. `secret-scan.yml` runs gitleaks (`.gitleaks.toml`, `.gitleaksignore`) on pull requests, pushes to `1.x`, and weekly over the full history.
 
 ## Deployment
 

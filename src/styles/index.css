@@ -83,6 +83,22 @@
   disabled selects. Tailwind 3 left it alone.
 */
 @layer base {
+  /*
+    Smaller body text than Decanter's basefont-21 (18/19/21px). Starts at 15px and steps up at the
+    same breakpoints.
+  */
+  body {
+    font-size: calc(var(--decanter-px) * 15);
+
+    @media (min-width: 768px) {
+      font-size: calc(var(--decanter-px) * 16);
+    }
+
+    @media (min-width: 1500px) {
+      font-size: calc(var(--decanter-px) * 18);
+    }
+  }
+
   button,
   input,
   select,
